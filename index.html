@@ -1414,9 +1414,19 @@
 @media(max-width:767.98px){#kurikulumAttendanceTabs{padding-bottom:5px}#kurikulumAttendanceTabs .nav-link{font-size:.82rem;padding:9px 12px}}
 </style>
 
-<style id="raport-subnav-layout">
-.raport-subnav{align-items:center}.raport-subnav .btn{white-space:nowrap;border-radius:999px;padding:.45rem .85rem}.raport-subnav .btn.active{box-shadow:0 3px 10px rgba(25,135,84,.18)}#sec-raport [data-raport-panel]{width:100%;max-width:100%;margin-left:0;margin-right:0}#sec-raport .card-body{min-width:0}
-@media(max-width:767.98px){.raport-subnav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem!important}.raport-subnav .btn{width:100%;font-size:.78rem;padding:.5rem .35rem;white-space:normal}}
+<style id="raport-sidebar-navigation-layout">
+#navRaport>.nav-link[aria-expanded="true"] .raport-chevron{transform:rotate(180deg)}
+.raport-chevron{transition:transform .2s ease}
+.raport-sidebar-submenu{margin-top:.15rem;margin-bottom:.45rem}
+.raport-sidebar-submenu .nav-link{font-size:.91rem;padding:.52rem .65rem .52rem .8rem;margin-bottom:3px;white-space:normal;line-height:1.25}
+.raport-sidebar-submenu .nav-link.active{background:linear-gradient(100deg,#00c8ed,#0878ef 58%,#2455e8);color:#fff!important;border-color:rgba(220,250,255,.48);box-shadow:0 4px 12px rgba(3,75,175,.2)}
+#sec-raport{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+#sec-raport [data-raport-panel]{width:100%;max-width:100%;min-width:0;margin-left:0;margin-right:0}
+#sec-raport .card,#sec-raport .card-body,#sec-raport .row,#sec-raport [class*=col-]{min-width:0}
+#sec-raport .table-responsive{display:block;width:100%;max-width:100%;overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#sec-raport .table-responsive>.table{width:100%;min-width:680px;margin-bottom:0}
+#sec-raport input,#sec-raport select,#sec-raport textarea{max-width:100%;min-width:0}
+@media(max-width:767.98px){#sec-raport .table-responsive>.table{min-width:620px}#sec-raport .card-body{padding:1rem!important}}
 </style>
 
 <style id="simadu-desktop-layout-hotfix">
@@ -1427,8 +1437,8 @@
     width:100% !important; margin:0 !important;
   }
   #mainApp > .row.g-0 > .col-md-3.col-lg-2{
-    display:block !important; flex:0 0 270px !important; width:270px !important;
-    max-width:270px !important; min-width:270px !important; padding:12px !important;
+    display:block !important; flex:0 0 300px !important; width:300px !important;
+    max-width:300px !important; min-width:300px !important; padding:12px !important;
     position:relative !important; height:auto !important; min-height:100vh !important;
   }
   #sidebarMenu.sidebar{
@@ -1440,9 +1450,25 @@
     max-width:none !important; min-width:0 !important; padding:12px 16px 24px !important;
   }
 }
+@media (min-width:768px) and (max-width:991.98px){
+  #mainApp > .row.g-0 > .col-md-3.col-lg-2{flex:0 0 245px!important;width:245px!important;max-width:245px!important;min-width:245px!important}
+}
 @media (max-width:767.98px){
   #mainApp > .row.g-0{display:block !important}
+  #mainApp > .row.g-0 > .col-md-9.col-lg-10{width:100%!important;max-width:100%!important;min-width:0!important;padding:12px!important;overflow-x:hidden!important}
+  #sidebarMenu.offcanvas-md{--bs-offcanvas-width:min(310px,88vw);width:min(310px,88vw)!important;max-width:88vw!important}
+  #sidebarMenu #sidebarNavList{width:100%!important;min-width:0!important;max-width:100%!important}
+  #sidebarMenu #sidebarNavList .nav-link{white-space:normal!important;overflow-wrap:anywhere}
 }
+@media (min-width:768px){
+  #mainApp > .row.g-0 > .col-md-9.col-lg-10{overflow-x:hidden!important}
+  #mainApp .content-section{width:100%;max-width:100%;min-width:0}
+  #mainApp .content-section .table-responsive{width:100%;max-width:100%;overflow-x:auto!important}
+}
+#sidebarMenu.sidebar{width:100%;}
+#sidebarMenu #sidebarNavList{width:100%;min-width:0;max-width:100%}
+#sidebarMenu #sidebarNavList .nav-link{white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding-top:.62rem;padding-bottom:.62rem}
+#sidebarMenu .offcanvas-header{min-width:0}
 </style>
 
 </head>
@@ -1953,7 +1979,16 @@
 <li class="nav-item" data-menu="absensi"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('absensi', event)"><i class="bi bi-calendar-check me-2"></i> Absensi Pelajaran</a></li>
 <li class="nav-item" data-menu="absensiPembiasaan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('absensiPembiasaan', event)"><i class="bi bi-moon-stars me-2"></i> Absensi Pembiasaan</a></li>
 <li class="nav-item dropdown masda-admin-nav" id="navAdministrasi"><a class="nav-link d-flex align-items-center" href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#administrasiSubmenu" aria-expanded="false"><i class="bi bi-folder2-open me-2"></i> Administrasi <i class="bi bi-chevron-down ms-auto small"></i></a><div class="collapse" id="administrasiSubmenu"><ul class="nav flex-column ms-3 border-start border-light border-opacity-25 ps-2"><li class="nav-item" data-menu="kurikulum"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('kurikulum', event)"><i class="bi bi-journal-check me-2"></i> Kurikulum</a></li><li class="nav-item" data-menu="bendahara"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('bendahara', event)"><i class="bi bi-cash-coin me-2"></i> Bendahara</a></li><li class="nav-item" data-menu="kesiswaan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('kesiswaan', event)"><i class="bi bi-people-fill me-2"></i> Kesiswaan</a></li><li class="nav-item" data-menu="bimbinganKonseling"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('bimbinganKonseling', event)"><i class="bi bi-heart-pulse me-2"></i> Bimbingan Konseling (BK)</a></li><li class="nav-item" data-menu="sarpras"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('sarpras', event)"><i class="bi bi-building-gear me-2"></i> SarPras</a></li></ul></div></li>
-<li class="nav-item" data-menu="raport"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('raport', event)"><i class="bi bi-file-earmark-medical me-2"></i> Raport</a></li>
+<li class="nav-item dropdown" data-menu="raport" id="navRaport">
+<a class="nav-link d-flex align-items-center" href="javascript:void(0)" data-bs-target="#raportSidebarSubmenu" aria-expanded="false" aria-controls="raportSidebarSubmenu" onclick="openRaportMenu(event)"><i class="bi bi-file-earmark-medical me-2"></i> Raport <i class="bi bi-chevron-down ms-auto small raport-chevron"></i></a>
+<div class="collapse" id="raportSidebarSubmenu"><ul class="nav flex-column ms-3 border-start border-light border-opacity-25 ps-2 raport-sidebar-submenu">
+<li><a class="nav-link active" href="javascript:void(0)" data-raport-side="cetak" onclick="openRaportSubmenu('cetak',event)"><i class="bi bi-printer me-2"></i> Cetak Raport</a></li>
+<li><a class="nav-link" href="javascript:void(0)" data-raport-side="vokasi" onclick="openRaportSubmenu('vokasi',event)"><i class="bi bi-tools me-2"></i> Vokasi</a></li>
+<li><a class="nav-link" href="javascript:void(0)" data-raport-side="status" onclick="openRaportSubmenu('status',event)"><i class="bi bi-clipboard-check me-2"></i> Status Nilai</a></li>
+<li><a class="nav-link" href="javascript:void(0)" data-raport-side="periode" onclick="openRaportSubmenu('periode',event)"><i class="bi bi-calendar3 me-2"></i> Tahun Ajaran &amp; Semester</a></li>
+<li><a class="nav-link" href="javascript:void(0)" data-raport-side="absensi" onclick="openRaportSubmenu('absensi',event)"><i class="bi bi-calendar-check me-2"></i> Absensi Raport</a></li>
+<li><a class="nav-link" href="javascript:void(0)" data-raport-side="catatan" onclick="openRaportSubmenu('catatan',event)"><i class="bi bi-chat-square-text me-2"></i> Catatan Wali Kelas</a></li>
+</ul></div></li>
 <li class="nav-item" data-menu="ppdb"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('ppdb', event)"><i class="bi bi-mortarboard me-2"></i> PPDB</a></li>
 <li class="nav-item" data-menu="pengumuman"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('pengumuman', event)"><i class="bi bi-megaphone me-2"></i> Pengumuman</a></li>
 <li class="nav-item" data-menu="pengaturan"><a class="nav-link" href="javascript:void(0)" onclick="switchNav('pengaturan', event)"><i class="bi bi-gear me-2"></i> Pengaturan User</a></li>
@@ -2917,14 +2952,7 @@
   <div class="card border-0 shadow-sm rounded-4 mb-3" style="border-top:4px solid #198754!important">
     <div class="card-body p-3 p-md-4"><div class="d-flex align-items-center gap-3"><div class="rounded-3 p-3 bg-success-subtle text-success"><i class="bi bi-file-earmark-medical fs-2"></i></div><div><h4 class="fw-bold mb-1">Modul Raport</h4><div class="small text-muted">Pengelolaan nilai, kelengkapan raport, dan pencetakan raport siswa.</div></div></div></div>
   </div>
-  <div class="card border-0 shadow-sm rounded-4 mb-3"><div class="card-body p-2"><div class="d-flex flex-wrap gap-2 raport-subnav" role="tablist" aria-label="Navigasi Modul Raport">
-    <button type="button" class="btn btn-sm btn-primary active" data-raport-tab="cetak" onclick="showRaportPanel('cetak',this)"><i class="bi bi-printer me-1"></i>Cetak Raport</button>
-    <button type="button" class="btn btn-sm btn-outline-success" data-raport-tab="vokasi" onclick="showRaportPanel('vokasi',this)"><i class="bi bi-tools me-1"></i>Vokasi</button>
-    <button type="button" class="btn btn-sm btn-outline-primary" data-raport-tab="status" onclick="showRaportPanel('status',this)"><i class="bi bi-clipboard-check me-1"></i>Status Nilai</button>
-    <button type="button" class="btn btn-sm btn-outline-info" data-raport-tab="periode" onclick="showRaportPanel('periode',this)"><i class="bi bi-calendar3 me-1"></i>Tahun Ajaran & Semester</button>
-    <button type="button" class="btn btn-sm btn-outline-danger" data-raport-tab="absensi" onclick="showRaportPanel('absensi',this)"><i class="bi bi-calendar-check me-1"></i>Absensi Raport</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" data-raport-tab="catatan" onclick="showRaportPanel('catatan',this)"><i class="bi bi-chat-square-text me-1"></i>Catatan Wali Kelas</button>
-  </div></div></div>
+  <!-- Navigasi submenu Raport dipindahkan ke sidebar; panel aktif tampil di area konten ini. -->
   <div id="raportInputCard" data-raport-panel="status" class="card border-0 shadow-sm rounded-4 mb-3 d-none"><div class="card-body p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h5 class="fw-bold mb-1">Input Nilai Guru</h5><small class="text-muted">Pilih penugasan sesuai mata pelajaran dan kelas. Data siswa diambil dari Master Siswa.</small></div><span class="badge text-bg-primary" id="raportInputGuruLabel">Guru Pengampu</span></div>
     <div class="row g-2 align-items-end mb-3"><div class="col-12 col-md-4"><label class="form-label small">Penugasan / Periode - Mapel - Kelas</label><select class="form-select form-select-sm" id="raportInputAssignment" onchange="raportLoadStudents()"><option value="">Memuat penugasan...</option></select></div><div class="col-12 col-md-8"><div class="alert alert-light border py-2 mb-0 small" id="raportInputInfo">Pilih penugasan untuk menampilkan daftar siswa.</div></div></div>
@@ -4117,10 +4145,25 @@
   function raportDeleteMapel(id){if(!confirm('Hapus mata pelajaran ini?'))return;google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Terhapus.');loadRaportSetup();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).hapusRaportMapel(id);}
   function raportSavePengampu(){var d={idPeriode:document.getElementById('raportTugasPeriode').value,idMapel:document.getElementById('raportTugasMapel').value,idKelas:document.getElementById('raportTugasKelas').value,nipGuru:document.getElementById('raportTugasGuru').value};google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Penugasan disimpan.');loadRaportSetup();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).simpanRaportPengampu(d);}
   function raportDeletePengampu(id){if(!confirm('Hapus penugasan ini?'))return;google.script.run.withSuccessHandler(function(r){appNotify(r.message||'Terhapus.');loadRaportSetup();}).withFailureHandler(function(e){appNotify(e.message||e,'error');}).hapusRaportPengampu(id);}
+  function openRaportMenu(e){
+    if(e){e.preventDefault();}
+    var sub=document.getElementById('raportSidebarSubmenu');
+    if(sub){bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).toggle();}
+  }
+  function openRaportSubmenu(key,e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    switchNav('raport',e);
+    showRaportPanel(key);
+    document.querySelectorAll('#raportSidebarSubmenu [data-raport-side]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-raport-side')===key);});
+    var sub=document.getElementById('raportSidebarSubmenu');
+    if(sub&&!sub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();
+  }
+
   function showRaportPanel(key, button){
     var section=document.getElementById('sec-raport'); if(!section)return;
     section.querySelectorAll('[data-raport-panel]').forEach(function(el){el.classList.toggle('d-none',el.getAttribute('data-raport-panel')!==key);});
     section.querySelectorAll('[data-raport-tab]').forEach(function(btn){var active=btn.getAttribute('data-raport-tab')===key;btn.classList.toggle('active',active);var base=btn.getAttribute('data-raport-tab');btn.classList.toggle('btn-primary',active);btn.classList.toggle('btn-outline-primary',!active&&base==='status');btn.classList.toggle('btn-outline-success',!active&&base==='vokasi');btn.classList.toggle('btn-outline-info',!active&&base==='periode');btn.classList.toggle('btn-outline-danger',!active&&base==='absensi');btn.classList.toggle('btn-outline-secondary',!active&&base==='catatan');btn.classList.toggle('btn-outline-primary',!active&&base==='cetak');});
+    document.querySelectorAll('#raportSidebarSubmenu [data-raport-side]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-raport-side')===key);});
     if(key==='cetak')loadRaportCetak();
     if(key==='vokasi'){loadRaportVokasi();loadRaportVokasiInput();}
     if(key==='status'){loadRaportInput();loadRaportStatus();}

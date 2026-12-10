@@ -1,6 +1,6 @@
 /* siMADA PWA service worker. API dan data dinamis tidak pernah disimpan ke cache. */
 'use strict';
-const CACHE_NAME = 'simada-shell-v27-login-hotfix';
+const CACHE_NAME = 'simada-shell-v28-raport-responsive';
 const APP_SHELL = [
   '/',
   '/index.html',
