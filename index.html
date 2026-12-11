@@ -1472,94 +1472,6 @@
 </style>
 
 
-<style id="raport-viewport-fit-v14">
-/* Raport: gunakan seluruh ruang kolom utama dan jangan memotong sisi kanan. */
-#mainApp, #mainApp > .row.g-0, #mainApp > .row.g-0 > .col-md-9.col-lg-10 {
-  min-width:0 !important; max-width:100% !important;
-}
-#mainApp > .row.g-0 > .col-md-9.col-lg-10 {
-  flex:1 1 0% !important; width:calc(100% - 300px) !important;
-}
-#sec-raport, #sec-raport .card, #sec-raport .card-body,
-#sec-raport [data-raport-panel], #sec-raport .row {
-  box-sizing:border-box; min-width:0 !important; max-width:100% !important;
-}
-#sec-raport .card { width:100% !important; }
-#sec-raport .table-responsive {
-  display:block !important; width:100% !important; max-width:100% !important;
-  min-width:0 !important; overflow-x:auto !important;
-}
-@media (min-width:768px) {
-  /* Di laptop/desktop, seluruh kolom tabel diringkas agar muat dalam lebar layar. */
-  #sec-raport .table-responsive > .table {
-    width:100% !important; min-width:100% !important; table-layout:fixed;
-  }
-  #sec-raport .table-responsive > .table th,
-  #sec-raport .table-responsive > .table td {
-    white-space:normal !important; overflow-wrap:anywhere; word-break:normal;
-    padding:7px 8px; vertical-align:middle;
-  }
-  #sec-raport .table-responsive > .table .btn {
-    max-width:100%; white-space:normal; overflow-wrap:anywhere;
-  }
-}
-@media (max-width:767.98px) {
-  #mainApp > .row.g-0 > .col-md-9.col-lg-10 {
-    width:100% !important; max-width:100% !important;
-  }
-  #sec-raport .table-responsive > .table {
-    min-width:620px !important; width:max-content; table-layout:auto;
-  }
-  #sec-raport .table-responsive > .table th,
-  #sec-raport .table-responsive > .table td { white-space:nowrap; }
-}
-</style>
-
-<style id="raport-layout-overflow-fix-v15">
-/* Perbaikan khusus lebar konten Raport: cegah elemen flex/grid memaksa halaman melebar. */
-#mainApp, #mainApp > .row.g-0 { width:100% !important; max-width:100% !important; min-width:0 !important; }
-@media (min-width:768px){
-  #mainApp > .row.g-0 { display:flex !important; flex-wrap:nowrap !important; }
-  #mainApp > .row.g-0 > .col-md-9.col-lg-10 {
-    flex:1 1 0 !important; width:0 !important; max-width:100% !important; min-width:0 !important;
-    box-sizing:border-box !important; overflow-x:hidden !important;
-  }
-}
-#sec-raport {
-  display:block; width:100% !important; max-width:100% !important; min-width:0 !important;
-  box-sizing:border-box !important; overflow-x:hidden !important;
-}
-#sec-raport > *, #sec-raport .card, #sec-raport .card-body,
-#sec-raport .row, #sec-raport [class*="col-"], #sec-raport [data-raport-panel] {
-  box-sizing:border-box !important; min-width:0 !important; max-width:100% !important;
-}
-#sec-raport .row { width:100% !important; margin-left:0 !important; margin-right:0 !important; }
-#sec-raport .row > [class*="col-"] { min-width:0 !important; }
-#sec-raport .d-flex > *, #sec-raport .d-md-flex > * { min-width:0; max-width:100%; }
-#sec-raport .table-responsive {
-  display:block !important; width:100% !important; max-width:100% !important; min-width:0 !important;
-  overflow-x:auto !important; overflow-y:auto; box-sizing:border-box !important;
-  scrollbar-width:thin; -webkit-overflow-scrolling:touch;
-}
-#sec-raport .table-responsive > table {
-  width:100% !important; max-width:100% !important; min-width:0 !important;
-  table-layout:auto !important;
-}
-#sec-raport .table-responsive > table th,
-#sec-raport .table-responsive > table td {
-  white-space:normal !important; overflow-wrap:anywhere; word-break:normal;
-  vertical-align:middle;
-}
-#sec-raport input, #sec-raport select, #sec-raport textarea {
-  width:100%; max-width:100% !important; min-width:0 !important; box-sizing:border-box !important;
-}
-@media (max-width:767.98px){
-  #mainApp > .row.g-0 > .col-md-9.col-lg-10 {width:100% !important; max-width:100% !important; min-width:0 !important;}
-  #sec-raport .table-responsive > table {width:max-content !important; min-width:680px !important; max-width:none !important;}
-  #sec-raport .table-responsive {margin-right:0 !important;}
-  #sec-raport .card-body {padding:1rem !important;}
-}
-</style>
 </head>
 
 <style id="simada-sarpras-table-edit-style">
@@ -8502,7 +8414,48 @@ function openRaportCetak(){showRaportPanel('cetak');}
 function loadRaportCetak(){var b=document.getElementById('raportPrintBody');if(b)b.innerHTML='<tr><td colspan="5" class="text-center">Memuat periode dan kelas...</td></tr>';google.script.run.withSuccessHandler(function(r){if(!r||!r.success){appNotify('Gagal memuat pilihan cetak raport.','error');return;}var p=document.getElementById('raportPrintPeriod'),k=document.getElementById('raportPrintClass');p.innerHTML='<option value="">Pilih periode</option>'+(r.periode||[]).map(function(x){return '<option value="'+escapeHtml(x['ID Periode'])+'">'+escapeHtml(x['Tahun Ajaran']+' - '+x.Semester)+'</option>';}).join('');k.innerHTML='<option value="">Pilih kelas</option>'+(r.kelas||[]).map(function(x){return '<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.nama)+'</option>';}).join('');if(r.periode&&r.periode.length)p.value=r.periode[0]['ID Periode'];if(r.kelas&&r.kelas.length)k.value=r.kelas[0].id;}).withFailureHandler(function(e){b.innerHTML='<tr><td colspan="5" class="text-danger">'+escapeHtml(e.message||e)+'</td></tr>';}).getRaportCetakData({});}
 function loadRaportCetakData(){var pid=document.getElementById('raportPrintPeriod').value,kid=document.getElementById('raportPrintClass').value,b=document.getElementById('raportPrintBody');if(!pid||!kid){appNotify('Pilih periode dan kelas terlebih dahulu.','warning');return;}b.innerHTML='<tr><td colspan="5" class="text-center">Memuat daftar siswa...</td></tr>';google.script.run.withSuccessHandler(function(r){raportPrintCache=r;b.innerHTML=(r.siswa||[]).map(function(st,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(st[0])+'</td><td>'+escapeHtml(st[1])+'</td><td>'+escapeHtml(r.kelas.nama)+'</td><td><button class="btn btn-primary btn-sm" onclick="printRaportSiswa('+i+')"><i class="bi bi-printer me-1"></i>Cetak</button></td></tr>';}).join('')||'<tr><td colspan="5" class="text-center text-muted">Tidak ada siswa pada kelas ini.</td></tr>';}).withFailureHandler(function(e){b.innerHTML='<tr><td colspan="5" class="text-danger">'+escapeHtml(e.message||e)+'</td></tr>';}).getRaportCetakData({idPeriode:pid,idKelas:kid});}
 function printRaportSiswa(index){var c=raportPrintCache;if(!c)return;var st=c.siswa[index];if(!st)return;var nisn=String(st[0]||''),nilai=(c.nilai||[]).filter(function(x){return String(x.NISN)===nisn;}),vok=(c.vokasi||[]).filter(function(x){return String(x.NISN)===nisn;}),abs=(c.absensi||[]).find(function(x){return String(x.nisn)===nisn;})||{},note=(c.catatan||[]).find(function(x){return String(x.NISN)===nisn;})||{};var byMapel={};nilai.forEach(function(x){byMapel[x['Nama Mata Pelajaran']||x['Nama Mapel']||'Mata Pelajaran']=x;});var rows=Object.keys(byMapel).map(function(n,i){var x=byMapel[n];return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(n)+'</td><td class="center">'+escapeHtml(x.Nilai||'')+'</td><td>'+escapeHtml(x.Predikat||'')+'</td><td>'+escapeHtml(x.Deskripsi||x['Deskripsi Nilai']||'')+'</td></tr>';}).join('');var vr=vok.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x['Nama Vokasi'])+'</td><td class="center">'+escapeHtml(x.Nilai)+'</td><td>'+escapeHtml(x.Deskripsi||'')+'</td></tr>';}).join('');var w=window.open('','_blank');if(!w){appNotify('Izinkan pop-up browser untuk mencetak raport.','warning');return;}var html='<!doctype html><html><head><meta charset="utf-8"><title>Raport '+escapeHtml(st[1])+'</title><style>body{font:12px Arial,sans-serif;color:#111;margin:22mm 18mm}h2,h3,p{text-align:center;margin:3px}h2{font-size:17px}h3{font-size:14px}.line{border-top:3px double #111;margin:12px 0}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th,td{border:1px solid #333;padding:6px;vertical-align:top}th{background:#f0f0f0}.center{text-align:center}.identity{width:100%}.identity td{border:0;padding:3px}.sign{display:flex;justify-content:space-between;margin-top:55px}.sign div{width:40%;text-align:center}@media print{body{margin:15mm}}</style></head><body><h2>RAPOR PESERTA DIDIK</h2><h3>'+escapeHtml(c.identitasSekolah.nama||'MADRASAH')+'</h3><p>Tahun Ajaran '+escapeHtml(c.periode['Tahun Ajaran'])+' — Semester '+escapeHtml(c.periode.Semester)+'</p><div class="line"></div><table class="identity"><tr><td width="22%">Nama Peserta Didik</td><td>: <b>'+escapeHtml(st[1])+'</b></td><td width="18%">Kelas</td><td>: '+escapeHtml(c.kelas.nama)+'</td></tr><tr><td>NISN</td><td>: '+escapeHtml(nisn)+'</td><td>Tahun Ajaran</td><td>: '+escapeHtml(c.periode['Tahun Ajaran'])+'</td></tr></table><h3>CAPAIAN HASIL BELAJAR</h3><table><thead><tr><th>No</th><th>Mata Pelajaran</th><th>Nilai</th><th>Predikat</th><th>Deskripsi</th></tr></thead><tbody>'+rows+'</tbody></table><h3>CAPAIAN VOKASI</h3><table><thead><tr><th>No</th><th>Jenis Vokasi</th><th>Nilai</th><th>Deskripsi</th></tr></thead><tbody>'+vr+'</tbody></table><h3>REKAP KEHADIRAN</h3><table><tr><th>Sakit</th><th>Izin</th><th>Tanpa Keterangan (Alpha)</th></tr><tr><td class="center">'+(abs.sakit||0)+'</td><td class="center">'+(abs.izin||0)+'</td><td class="center">'+(abs.alpha||0)+'</td></tr></table><h3>CATATAN WALI KELAS</h3><p style="text-align:left;min-height:65px;border:1px solid #333;padding:10px">'+escapeHtml(note.Catatan||'')+'</p><div class="sign"><div>Mengetahui,<br>Kepala Madrasah<br><br><br><br>(................................)</div><div>Wali Kelas<br><br><br><br>(................................)</div></div><script>window.onload=function(){window.print();};<\/script></body></html>';w.document.open();w.document.write(html);w.document.close();}
-function raportOpenPrintWindow(title,body,auto){var w=window.open('','_blank');if(!w){appNotify('Izinkan pop-up browser untuk mencetak.','warning');return null;}w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+escapeHtml(title)+'</title><style>body{font:12px Arial,sans-serif;color:#111;margin:18mm}h2,h3,p{text-align:center;margin:4px}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th,td{border:1px solid #333;padding:6px;vertical-align:top}th{background:#eee}.center{text-align:center}.page{page-break-after:always}.page:last-child{page-break-after:auto}@media print{body{margin:15mm}}</style></head><body>'+body+(auto?'<script>window.onload=function(){window.print();};<\/script>':'')+'</body></html>');w.document.close();return w;}
+function raportOpenPrintWindow(title,body,auto){var w=window.open('','_blank');if(!w){appNotify('Izinkan pop-up browser untuk mencetak.','warning');return null;}w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+escapeHtml(title)+'</title><style>body{font:12px Arial,sans-serif;color:#111;margin:18mm}h2,h3,p{text-align:center;margin:4px}table{width:100%;border-collapse:collapse;margin:8px 0 16px}th,td{border:1px solid #333;padding:6px;vertical-align:top}th{background:#eee}.center{text-align:center}.page{page-break-after:always}.page:last-child{page-break-after:auto}@media print{body{margin:15mm}}</style>
+<style id="simadu-raport-layout-v16">
+/* Layout aplikasi: sidebar dan konten memakai grid agar lebar konten dihitung dari sisa ruang nyata. */
+#mainApp { width:100% !important; max-width:100% !important; min-width:0 !important; box-sizing:border-box !important; }
+#mainApp > .row.g-0 { width:100% !important; max-width:100% !important; min-width:0 !important; margin:0 !important; box-sizing:border-box !important; }
+@media (min-width:768px) {
+  #mainApp > .row.g-0 { display:grid !important; grid-template-columns: minmax(245px, 280px) minmax(0, 1fr) !important; align-items:stretch !important; }
+  #mainApp > .row.g-0 > .col-md-3.col-lg-2 { width:auto !important; max-width:none !important; min-width:0 !important; flex:none !important; grid-column:1; box-sizing:border-box !important; }
+  #mainApp > .row.g-0 > .col-md-9.col-lg-10 { width:auto !important; max-width:none !important; min-width:0 !important; flex:none !important; grid-column:2; box-sizing:border-box !important; padding:12px 16px 24px !important; overflow-x:hidden !important; }
+}
+@media (min-width:1200px) {
+  #mainApp > .row.g-0 { grid-template-columns: 290px minmax(0, 1fr) !important; }
+}
+@media (max-width:767.98px) {
+  #mainApp > .row.g-0 { display:block !important; width:100% !important; }
+  #mainApp > .row.g-0 > .col-md-9.col-lg-10 { display:block !important; width:100% !important; max-width:100% !important; min-width:0 !important; padding:12px !important; overflow-x:hidden !important; }
+}
+/* Seluruh panel Raport harus bisa mengecil mengikuti kolom konten. */
+#sec-raport { display:block; width:100% !important; max-width:100% !important; min-width:0 !important; box-sizing:border-box !important; overflow-x:hidden !important; }
+#sec-raport, #sec-raport * { box-sizing:border-box; }
+#sec-raport > *, #sec-raport .card, #sec-raport .card-body, #sec-raport [data-raport-panel],
+#sec-raport .row, #sec-raport [class*="col-"], #sec-raport .d-flex, #sec-raport .d-md-flex { min-width:0 !important; max-width:100%; }
+#sec-raport .card { width:100% !important; }
+#sec-raport .row { width:auto; margin-left:0 !important; margin-right:0 !important; }
+#sec-raport .row > [class*="col-"] { min-width:0 !important; }
+#sec-raport .table-responsive { display:block !important; width:100% !important; max-width:100% !important; min-width:0 !important; overflow-x:auto !important; overflow-y:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
+#sec-raport .table-responsive > table { width:100%; min-width:760px; max-width:none; margin-bottom:0; table-layout:auto; }
+#sec-raport .table-responsive > table th, #sec-raport .table-responsive > table td { white-space:normal; overflow-wrap:anywhere; vertical-align:middle; }
+#sec-raport input, #sec-raport select, #sec-raport textarea { width:100%; max-width:100% !important; min-width:0 !important; }
+#sec-raport .d-flex > *, #sec-raport .d-md-flex > * { min-width:0; max-width:100%; }
+@media (min-width:768px) {
+  #sec-raport .table-responsive > table { min-width:900px; }
+  #sec-raport [data-raport-panel] .card-body { min-width:0 !important; }
+}
+@media (max-width:767.98px) {
+  #sec-raport .card-body { padding:1rem !important; }
+  #sec-raport .table-responsive > table { min-width:720px; }
+  #sec-raport .table-responsive > table th, #sec-raport .table-responsive > table td { white-space:nowrap; }
+  #sec-raport .table-responsive > table td:nth-child(2), #sec-raport .table-responsive > table td:nth-child(3) { white-space:normal; }
+}
+</style>
+</head><body>'+body+(auto?'<script>window.onload=function(){window.print();};<\/script>':'')+'</body></html>');w.document.close();return w;}
 function raportStudentPageHtml(c,st){var nisn=String(st[0]||''),nilai=(c.nilai||[]).filter(function(x){return String(x.NISN)===nisn;}),vok=(c.vokasi||[]).filter(function(x){return String(x.NISN)===nisn;}),abs=(c.absensi||[]).find(function(x){return String(x.nisn)===nisn;})||{},note=(c.catatan||[]).find(function(x){return String(x.NISN)===nisn;})||{};var by={};nilai.forEach(function(x){by[x['Nama Mata Pelajaran']||x['Nama Mapel']||'Mata Pelajaran']=x;});var rows=Object.keys(by).map(function(n,i){var x=by[n];return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(n)+'</td><td class="center">'+escapeHtml(x.Nilai||'')+'</td><td>'+escapeHtml(x.Predikat||'')+'</td><td>'+escapeHtml(x.Deskripsi||'')+'</td></tr>';}).join('');var vr=vok.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x['Nama Vokasi'])+'</td><td class="center">'+escapeHtml(x.Nilai||'')+'</td><td>'+escapeHtml(x.Deskripsi||'')+'</td></tr>';}).join('');return '<div class="page"><h2>RAPOR PESERTA DIDIK</h2><h3>'+escapeHtml(c.identitasSekolah&&c.identitasSekolah.nama||'MAS DARUL ULUM')+'</h3><p>Tahun Ajaran '+escapeHtml(c.periode['Tahun Ajaran'])+' — Semester '+escapeHtml(c.periode.Semester)+'</p><hr><table><tr><td>Nama</td><td><b>'+escapeHtml(st[1])+'</b></td><td>Kelas</td><td>'+escapeHtml(c.kelas.nama)+'</td></tr><tr><td>NISN</td><td>'+escapeHtml(nisn)+'</td><td>Wali Kelas</td><td>'+escapeHtml(c.kelas.wali||'')+'</td></tr></table><h3>CAPAIAN HASIL BELAJAR</h3><table><tr><th>No</th><th>Mata Pelajaran</th><th>Nilai</th><th>Predikat</th><th>Deskripsi</th></tr>'+rows+'</table><h3>CAPAIAN VOKASI</h3><table><tr><th>No</th><th>Jenis Vokasi</th><th>Nilai</th><th>Deskripsi</th></tr>'+vr+'</table><h3>REKAP KEHADIRAN</h3><table><tr><th>Sakit</th><th>Izin</th><th>Alpha</th></tr><tr><td class="center">'+(abs.sakit||0)+'</td><td class="center">'+(abs.izin||0)+'</td><td class="center">'+(abs.alpha||0)+'</td></tr></table><h3>CATATAN WALI KELAS</h3><p style="text-align:left;border:1px solid #333;padding:10px;min-height:55px">'+escapeHtml(note.Catatan||'')+'</p><table style="border:0;margin-top:45px"><tr><td style="border:0;text-align:center;width:50%">Mengetahui,<br>Kepala Madrasah<br><br><br><br>(............................)</td><td style="border:0;text-align:center">Wali Kelas<br><br><br><br>(............................)</td></tr></table></div>';}
 function printRaportMassal(){var c=raportPrintCache;if(!c||!c.siswa||!c.siswa.length){appNotify('Tampilkan daftar siswa terlebih dahulu.','warning');return;}var body=c.siswa.map(function(st){return raportStudentPageHtml(c,st);}).join('');raportOpenPrintWindow('Raport Kelas '+c.kelas.nama,body,true);}
 function printRaportCover(){var c=raportPrintCache;if(!c){appNotify('Tampilkan daftar siswa terlebih dahulu.','warning');return;}var body=c.siswa.map(function(st){return '<div class="page" style="min-height:245mm;display:flex;flex-direction:column;justify-content:space-around;text-align:center"><h2 style="font-size:26px">RAPOR PESERTA DIDIK</h2><h3 style="font-size:22px">'+escapeHtml(c.identitasSekolah.nama||'MAS DARUL ULUM')+'</h3><div style="font-size:18px">TAHUN AJARAN '+escapeHtml(c.periode['Tahun Ajaran'])+'<br>SEMESTER '+escapeHtml(c.periode.Semester)+'</div><div style="font-size:20px">Nama: <b>'+escapeHtml(st[1])+'</b><br>NISN: '+escapeHtml(st[0])+'<br>Kelas: '+escapeHtml(c.kelas.nama)+'</div><h3>MAS DARUL ULUM</h3></div>';}).join('');raportOpenPrintWindow('Cover Raport',body,true);}
