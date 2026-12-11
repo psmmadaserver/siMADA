@@ -1514,6 +1514,52 @@
   #sec-raport .table-responsive > .table td { white-space:nowrap; }
 }
 </style>
+
+<style id="raport-layout-overflow-fix-v15">
+/* Perbaikan khusus lebar konten Raport: cegah elemen flex/grid memaksa halaman melebar. */
+#mainApp, #mainApp > .row.g-0 { width:100% !important; max-width:100% !important; min-width:0 !important; }
+@media (min-width:768px){
+  #mainApp > .row.g-0 { display:flex !important; flex-wrap:nowrap !important; }
+  #mainApp > .row.g-0 > .col-md-9.col-lg-10 {
+    flex:1 1 0 !important; width:0 !important; max-width:100% !important; min-width:0 !important;
+    box-sizing:border-box !important; overflow-x:hidden !important;
+  }
+}
+#sec-raport {
+  display:block; width:100% !important; max-width:100% !important; min-width:0 !important;
+  box-sizing:border-box !important; overflow-x:hidden !important;
+}
+#sec-raport > *, #sec-raport .card, #sec-raport .card-body,
+#sec-raport .row, #sec-raport [class*="col-"], #sec-raport [data-raport-panel] {
+  box-sizing:border-box !important; min-width:0 !important; max-width:100% !important;
+}
+#sec-raport .row { width:100% !important; margin-left:0 !important; margin-right:0 !important; }
+#sec-raport .row > [class*="col-"] { min-width:0 !important; }
+#sec-raport .d-flex > *, #sec-raport .d-md-flex > * { min-width:0; max-width:100%; }
+#sec-raport .table-responsive {
+  display:block !important; width:100% !important; max-width:100% !important; min-width:0 !important;
+  overflow-x:auto !important; overflow-y:auto; box-sizing:border-box !important;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+}
+#sec-raport .table-responsive > table {
+  width:100% !important; max-width:100% !important; min-width:0 !important;
+  table-layout:auto !important;
+}
+#sec-raport .table-responsive > table th,
+#sec-raport .table-responsive > table td {
+  white-space:normal !important; overflow-wrap:anywhere; word-break:normal;
+  vertical-align:middle;
+}
+#sec-raport input, #sec-raport select, #sec-raport textarea {
+  width:100%; max-width:100% !important; min-width:0 !important; box-sizing:border-box !important;
+}
+@media (max-width:767.98px){
+  #mainApp > .row.g-0 > .col-md-9.col-lg-10 {width:100% !important; max-width:100% !important; min-width:0 !important;}
+  #sec-raport .table-responsive > table {width:max-content !important; min-width:680px !important; max-width:none !important;}
+  #sec-raport .table-responsive {margin-right:0 !important;}
+  #sec-raport .card-body {padding:1rem !important;}
+}
+</style>
 </head>
 
 <style id="simada-sarpras-table-edit-style">
