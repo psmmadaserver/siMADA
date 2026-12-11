@@ -3691,6 +3691,7 @@
   // Loading screen dengan teks yang menyesuaikan menu/aksi tujuan.
   var masdaLoaderTimer = null;
   var masdaLoaderMessages = {
+    raport: ['Membuka Modul Raport', 'Menyiapkan halaman raport dan mengambil data sesuai menu yang dipilih.'],
     dashboard: ['Membuka Dashboard', 'Menyiapkan ringkasan aktivitas dan statistik Madrasah.'],
     absensiGuruQr: ['Membuka Absensi QR Guru', 'Menyiapkan pemindai kartu QR, GPS, dan rekap kehadiran guru.'],
     profil: ['Membuka Profil Madrasah', 'Mengambil informasi identitas, logo, dan lokasi Madrasah.'],
@@ -3722,6 +3723,8 @@
     overlay.classList.add('is-active');
     overlay.setAttribute('aria-hidden', 'false');
     if (masdaLoaderTimer) clearTimeout(masdaLoaderTimer);
+    // Pengaman: overlay navigasi tidak boleh mengunci aplikasi tanpa batas waktu.
+    masdaLoaderTimer = setTimeout(function(){ hideMasdaLoader(0); }, 12000);
   }
   function hideMasdaLoader(delay) {
     if (masdaLoaderTimer) clearTimeout(masdaLoaderTimer);
@@ -4154,7 +4157,7 @@
   function openRaportSubmenu(key,e){
     if(e){e.preventDefault();e.stopPropagation();}
     switchNav('raport',e);
-    showRaportPanel(key);
+    try { showRaportPanel(key); } finally { hideMasdaLoader(0); }
     document.querySelectorAll('#raportSidebarSubmenu [data-raport-side]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-raport-side')===key);});
     var sub=document.getElementById('raportSidebarSubmenu');
     if(sub&&!sub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();
@@ -4207,7 +4210,7 @@
     }
     // Tutup overlay segera setelah section tujuan ditampilkan. Pemanggilan API
     // untuk memuat data menu berjalan asynchronous dan tidak boleh mengunci UI.
-    if (currentUser) hideMasdaLoader(250);
+    if (currentUser) hideMasdaLoader(0);
     applyMenuEditMode(targetKey);
     if(targetKey==='bendahara') initBendahara();
 
