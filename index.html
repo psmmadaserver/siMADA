@@ -8512,51 +8512,24 @@ function saveRaportCatatanWali(){var d={idPeriode:document.getElementById('rapor
 document.addEventListener('change',function(e){if(e.target&&['raportNotePeriod','raportNoteClass'].indexOf(e.target.id)>=0)raportNoteRender();});
 </script>
 
-<style id="simadu-raport-layout-v19-final">
-/* V19: paksa area Raport mengikuti lebar kolom konten dan bukan lebar intrinsic tabel/form. */
-#mainApp, #mainApp > .row.g-0,
-#mainApp > .row.g-0 > .col-md-9.col-lg-10,
-#mainApp > .row.g-0 > .col-md-9.col-lg-10 > * {
-  min-width:0 !important; max-width:100% !important; box-sizing:border-box !important;
-}
-@media (min-width:768px) {
-  #mainApp > .row.g-0 { display:grid !important; grid-template-columns:minmax(245px,290px) minmax(0,1fr) !important; width:100% !important; }
-  #mainApp > .row.g-0 > .col-md-3.col-lg-2 { grid-column:1 !important; width:100% !important; min-width:0 !important; }
-  #mainApp > .row.g-0 > .col-md-9.col-lg-10 { grid-column:2 !important; width:100% !important; min-width:0 !important; overflow-x:hidden !important; }
-}
-#sec-raport, #sec-raport .card, #sec-raport .card-body,
-#sec-raport .row, #sec-raport [class*="col-"],
-#sec-raport .d-flex, #sec-raport .table-responsive {
-  min-width:0 !important; max-width:100% !important; box-sizing:border-box !important;
-}
-#sec-raport { width:100% !important; overflow-x:hidden !important; }
-#sec-raport .row { width:100% !important; margin-left:0 !important; margin-right:0 !important; }
-#sec-raport .table-responsive {
-  display:block !important; width:100% !important; max-width:100% !important;
-  overflow-x:auto !important; overflow-y:hidden !important;
-  -webkit-overflow-scrolling:touch !important; scrollbar-width:thin;
-}
-/* Tabel dibuat adaptif terhadap ruang yang tersedia; teks panjang turun baris, bukan mendorong halaman. */
-#sec-raport .table-responsive > table,
-#sec-raport table.table {
-  width:100% !important; max-width:100% !important; min-width:0 !important;
-  table-layout:fixed !important; margin-bottom:0;
-}
-#sec-raport .table-responsive > table th,
-#sec-raport .table-responsive > table td,
-#sec-raport table.table th,
-#sec-raport table.table td {
-  white-space:normal !important; overflow-wrap:anywhere !important;
-  word-break:normal !important; vertical-align:middle;
-}
-#sec-raport input, #sec-raport select, #sec-raport textarea,
-#sec-raport button { max-width:100% !important; min-width:0 !important; }
-#sec-raport .d-flex > *, #sec-raport .row > * { min-width:0 !important; }
-@media(max-width:767.98px) {
-  #mainApp > .row.g-0 > .col-md-9.col-lg-10 { width:100% !important; padding:10px !important; }
-  #sec-raport .card-body { padding:12px !important; }
-  #sec-raport .table-responsive > table,
-  #sec-raport table.table { min-width:560px !important; table-layout:auto !important; }
-  #sec-raport .table-responsive { overflow-x:auto !important; }
-}
+<style id="simadu-raport-layout-v20-stable">
+/* V20: layout flex stabil; sidebar tetap, konten memakai seluruh sisa lebar. */
+#mainApp{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+#mainApp>.row.g-0{display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+@media(min-width:768px){
+#mainApp>.row.g-0>.col-md-3.col-lg-2{display:block!important;flex:0 0 280px!important;width:280px!important;max-width:280px!important;min-width:280px!important;padding:12px!important;box-sizing:border-box!important}
+#mainApp>.row.g-0>.col-md-9.col-lg-10{display:block!important;flex:1 1 0%!important;width:0!important;max-width:none!important;min-width:0!important;padding:12px 16px 24px!important;overflow-x:hidden!important;box-sizing:border-box!important}
+#sidebarMenu.sidebar{position:sticky!important;top:12px!important;height:calc(100vh - 24px)!important;min-height:calc(100vh - 24px)!important;overflow-y:auto!important}}
+@media(min-width:768px) and (max-width:991.98px){#mainApp>.row.g-0>.col-md-3.col-lg-2{flex-basis:245px!important;width:245px!important;max-width:245px!important;min-width:245px!important}}
+@media(max-width:767.98px){#mainApp>.row.g-0{display:block!important;width:100%!important}#mainApp>.row.g-0>.col-md-3.col-lg-2{width:auto!important;max-width:none!important;min-width:0!important}#mainApp>.row.g-0>.col-md-9.col-lg-10{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:10px!important;overflow-x:hidden!important;box-sizing:border-box!important}#sidebarMenu.offcanvas-md{--bs-offcanvas-width:min(310px,88vw);width:min(310px,88vw)!important;max-width:88vw!important}}
+#mainApp .content-section{width:100%!important;max-width:100%!important;min-width:0!important}
+#sec-raport,#sec-raport *{box-sizing:border-box}
+#sec-raport{width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+#sec-raport>*,#sec-raport .card,#sec-raport .card-body,#sec-raport [data-raport-panel],#sec-raport .row,#sec-raport [class*=col-],#sec-raport .d-flex{min-width:0!important}
+#sec-raport .card,#sec-raport [data-raport-panel]{width:100%!important;max-width:100%!important}
+#sec-raport .table-responsive{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain}
+#sec-raport .table-responsive>table{width:100%!important;min-width:680px!important;max-width:none!important;table-layout:auto!important;margin-bottom:0!important}
+#sec-raport .table-responsive>table th,#sec-raport .table-responsive>table td{white-space:normal!important;overflow-wrap:anywhere!important;vertical-align:middle}
+#sec-raport input,#sec-raport select,#sec-raport textarea{max-width:100%!important;min-width:0!important}
+@media(max-width:767.98px){#sec-raport .card-body{padding:12px!important}#sec-raport .table-responsive>table{min-width:640px!important}}
 </style>
