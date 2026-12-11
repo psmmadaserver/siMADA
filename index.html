@@ -4156,11 +4156,42 @@
   }
   function openRaportSubmenu(key,e){
     if(e){e.preventDefault();e.stopPropagation();}
-    switchNav('raport',e);
-    try { showRaportPanel(key); } finally { hideMasdaLoader(0); }
-    document.querySelectorAll('#raportSidebarSubmenu [data-raport-side]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-raport-side')===key);});
-    var sub=document.getElementById('raportSidebarSubmenu');
-    if(sub&&!sub.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();
+    // Navigasi Raport dibuat mandiri: tidak memanggil switchNav() umum yang
+    // menjalankan loader dan inisialisasi menu lain. Ini mencegah overlay
+    // sinkronisasi global menutupi halaman ketika salah satu submenu dipilih.
+    hideMasdaLoader(0);
+    try {
+      if (!hasAccess('raport')) {
+        appNotify('Akses Ditolak: Anda tidak memiliki izin untuk membuka menu Raport!','error');
+        return;
+      }
+      document.querySelectorAll('.content-section').forEach(function(sec){sec.classList.add('d-none');});
+      var section=document.getElementById('sec-raport');
+      if(!section){appNotify('Halaman Modul Raport tidak ditemukan.','error');return;}
+      section.classList.remove('d-none');
+      section.style.display='';
+      section.style.visibility='visible';
+      section.style.transform='none';
+      document.querySelectorAll('#sidebarNavList .nav-link').forEach(function(link){link.classList.remove('active');});
+      var parent=document.querySelector('#navRaport > .nav-link');
+      if(parent)parent.classList.add('active');
+      if(typeof applyMenuEditMode==='function')applyMenuEditMode('raport');
+      var sub=document.getElementById('raportSidebarSubmenu');
+      if(sub && window.bootstrap && bootstrap.Collapse && !sub.classList.contains('show')){
+        bootstrap.Collapse.getOrCreateInstance(sub,{toggle:false}).show();
+      }
+      showRaportPanel(key);
+      if(typeof syncMobileBottomNav==='function')syncMobileBottomNav('raport');
+      var sidebarEl=document.getElementById('sidebarMenu');
+      var offcanvas=sidebarEl && window.bootstrap && bootstrap.Offcanvas ? bootstrap.Offcanvas.getInstance(sidebarEl) : null;
+      if(offcanvas)offcanvas.hide();
+      requestAnimationFrame(function(){void section.getBoundingClientRect().height;});
+    } catch(err) {
+      console.error('Navigasi submenu Raport gagal:',err);
+      appNotify('Gagal membuka submenu Raport: '+(err && err.message ? err.message : err),'error');
+    } finally {
+      hideMasdaLoader(0);
+    }
   }
 
   function showRaportPanel(key, button){
